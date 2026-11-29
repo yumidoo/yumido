@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>yumido · portfolio</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#fff3f5;--card:#fffafb;--ink:#4a3335;--muted:#86696c;--pink:#d94b78;--on-pink:#fff;--soft:#fde1e9;--peach:#ffdcc8;--mint:#d3ebd9;--line:rgba(217,75,120,.16);--sh:0 24px 48px -28px rgba(217,75,120,.5);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241a1e;--card:#32252b;--ink:#f8e8e6;--muted:#c9acaf;--pink:#f48fb1;--on-pink:#3a1f2a;--soft:#4a2f3b;--peach:#503834;--mint:#2f4136;--line:rgba(244,143,177,.22);--sh:0 24px 48px -28px rgba(0,0,0,.75);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#241a1e;--card:#32252b;--ink:#f8e8e6;--muted:#c9acaf;--pink:#f48fb1;--on-pink:#3a1f2a;--soft:#4a2f3b;--peach:#503834;--mint:#2f4136;--line:rgba(244,143,177,.22);--sh:0 24px 48px -28px rgba(0,0,0,.75);color-scheme:dark}
+*{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+body{font-family:'Sophiecomic',ui-rounded,'Nunito',system-ui,sans-serif;color:var(--ink);line-height:1.6;overflow-x:clip;
+background:radial-gradient(48rem 34rem at 92% -6%,var(--soft),transparent 65%),radial-gradient(38rem 30rem at -8% 46%,var(--peach),transparent 62%),var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-weight:600;line-height:1.12}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+/* nav */
+.nav-wrap{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 0;pointer-events:none}
+.pill{pointer-events:auto;position:relative;overflow:hidden;max-width:1080px;margin:auto;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:999px;padding:8px 10px 8px 18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.1rem;text-decoration:none;color:var(--ink);margin-right:auto}
+.dots{width:18px;height:18px;background:radial-gradient(circle,var(--pink) 1.6px,transparent 2px) 0 0/6px 6px}
+.links{display:flex;gap:2px}
+.links a{padding:8px 16px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem;transition:background .3s,color .3s}
+.links a:hover{background:var(--soft)}
+.links a.on{background:var(--soft);color:var(--pink)}
+.tbtn{border:0;background:var(--soft);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1rem;color:inherit}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--pink);transform-origin:left;transform:scaleX(0)}
+.links a:focus-visible,.tbtn:focus-visible,.btn:focus-visible,.more:focus-visible,.logo:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.side{position:fixed;right:16px;top:50%;translate:0 -50%;z-index:5;writing-mode:vertical-rl;display:none;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:999px;padding:20px 10px;font-weight:500;font-size:.85rem}
+.side b{color:var(--pink)}
+@media(min-width:1200px){.side{display:flex}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:104px 0 30px;display:flex;flex-direction:column;gap:20px}
+.hero-grid{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center}
+.box{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.intro{border-radius:36px;padding:clamp(26px,4vw,48px)}
+.hello{color:var(--muted);font-size:1.1rem}
+.title{display:flex;align-items:flex-start;gap:8px}
+.name{font-size:clamp(3.4rem,9vw,6rem);color:var(--pink);letter-spacing:-.01em;margin:.05em 0 .1em}
+.name span{display:inline-block;animation:pop .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.2s + var(--i)*.08s)}
+.heart{color:var(--pink);font-size:1.7rem;margin-top:.5rem;animation:beat 1.8s ease-in-out infinite}
+.role{font-weight:500;font-size:1.2rem}
+.lead{color:var(--muted);max-width:42ch;margin:.7rem 0 1.6rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;padding:13px 26px;border-radius:16px;font-weight:500;text-decoration:none;transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:var(--pink);color:var(--on-pink);box-shadow:0 14px 24px -14px var(--pink)}
+.ghost{background:var(--soft);color:var(--pink)}
+.art{position:relative;display:grid;place-items:center}
+.art svg{width:min(100%,430px);height:auto;animation:bob 6s ease-in-out infinite}
+.fs{fill:var(--soft)}.fp{fill:var(--peach)}.fk{fill:var(--pink)}
+.mug{fill:var(--card);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.steam{fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round;opacity:0;animation:steam 3.2s ease-in-out infinite}
+.sp{position:absolute;color:var(--pink);font-size:1.7rem;font-weight:600;pointer-events:none}
+.sp b{display:block;animation:twinkle 3.6s ease-in-out infinite}
+.bar{border-radius:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 26px}
+.bar div{display:flex;gap:12px;align-items:center}
+.ic{width:44px;height:44px;border-radius:15px;background:var(--soft);display:grid;place-items:center;font-size:1.2rem}
+.bar small{display:block;color:var(--muted);font-size:.8rem;line-height:1.2}
+.cue{align-self:center;color:var(--muted);text-decoration:none;font-size:.9rem;animation:nudge 2.2s ease-in-out infinite}
+
+/* projects */
+.proj{padding:110px 0 40px}
+.head{text-align:center;max-width:540px;margin:0 auto 52px}
+.head h2{font-size:clamp(2.1rem,5vw,3.1rem);margin-bottom:.5rem}
+.head p{color:var(--muted)}
+.card{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px + var(--i)*16px);margin-bottom:44px;transform-origin:50% 0}
+.card-in{display:flex;gap:28px;align-items:center;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:40px;box-shadow:var(--sh)}
+.card:nth-child(even) .card-in{flex-direction:row-reverse}
+.cover{flex:0 0 38%;aspect-ratio:4/3;border-radius:26px;display:grid;place-items:center;background:var(--tint);font-size:clamp(3.6rem,9vw,5.6rem)}
+.cover span{animation:bob 4.5s ease-in-out infinite}
+.txt{flex:1;padding:6px 14px 6px 4px}
+.txt h3{font-size:1.9rem;margin-bottom:.5rem}
+.txt p{color:var(--muted)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:1rem 0}
+.tags em{font-style:normal;font-size:.85rem;padding:3px 13px;border-radius:99px;background:var(--soft);color:var(--pink)}
+.more{color:var(--ink);font-weight:500;text-decoration:none;border-bottom:2px solid var(--pink)}
+
+/* end */
+.end{padding:60px 0 40px}
+.end-in{border-radius:44px;text-align:center;padding:clamp(34px,6vw,70px) 24px}
+.end h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:.6rem}
+.end p{color:var(--muted);max-width:44ch;margin:0 auto 1.6rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 40px}
+
+/* motion */
+.js .reveal{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .from-l{transform:translateX(-60px) rotate(-1.5deg)}
+.js .from-r{transform:translateX(60px) rotate(1.5deg)}
+.js .from-b{transform:translateY(40px)}
+.js .reveal.in{opacity:1;transform:none}
+@keyframes pop{from{opacity:0;transform:translateY(46px) rotate(8deg)}}
+@keyframes beat{50%{transform:scale(1.25)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes steam{0%{transform:translateY(10px);opacity:0}40%{opacity:.55}100%{transform:translateY(-16px);opacity:0}}
+@keyframes twinkle{50%{transform:scale(1.5) rotate(90deg);opacity:.45}}
+@keyframes nudge{50%{transform:translateY(6px)}}
+
+@media(max-width:700px){
+.hero-grid{grid-template-columns:1fr}
+.bar{grid-template-columns:1fr}
+.card-in,.card:nth-child(even) .card-in{flex-direction:column;align-items:stretch;gap:14px}
+.cover{flex:none;aspect-ratio:16/9}
+.txt{padding:0 8px 8px}
+.logo span{display:none}
+.links a{padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+.js .reveal{opacity:1;transform:none}
+html{scroll-behavior:auto}
+}
+
+/* portrait, socials, petals, song */
+.portrait{display:block;width:min(100%,420px);aspect-ratio:1;object-fit:cover;position:relative;border-radius:58% 42% 52% 48%/46% 54% 46% 54%;border:8px solid var(--card);box-shadow:var(--sh);animation:bob 6s ease-in-out infinite}
+.art::before{content:"";position:absolute;width:min(92%,400px);aspect-ratio:1;border-radius:50%;background:rgba(190,160,230,.32);translate:34px 26px}
+.soc{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:20px;text-decoration:none;color:inherit;font:inherit;background:none;border:0;cursor:pointer;text-align:left;transition:background .3s}
+.soc:hover{background:var(--soft)}
+.soc:focus-visible,.spot:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.ic svg{width:22px;height:22px;color:var(--pink)}
+.more{display:inline-block}
+.sakura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.spot{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:15;display:inline-flex;align-items:center;gap:8px;padding:10px 18px 10px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+.spot svg{width:22px;height:22px;color:var(--pink)}
+@media(max-width:520px){.spot{padding:10px}.spot span{display:none}}
+.spot{font-family:inherit;cursor:pointer}
+.spot[aria-pressed="false"] svg{opacity:.5}
+
+/* project detail view */
+.card-in.clk{cursor:pointer}
+.card-in.clk:hover{box-shadow:0 30px 56px -26px rgba(217,75,120,.65)}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.det{font:inherit;font-size:.9rem;background:var(--soft);color:var(--pink);border:0;border-radius:99px;padding:5px 16px;cursor:pointer;transition:background .3s}
+.det:hover{background:var(--peach)}
+.det:focus-visible,.back:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+button.btn{font:inherit;font-weight:500;border:0;cursor:pointer}
+.sakura{z-index:35}
+.spot{z-index:40}
+.detail{position:fixed;inset:0;z-index:30;overflow-y:auto;overscroll-behavior:contain;background:var(--card);clip-path:inset(0 round 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1);padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 96px)}
+.d-wrap{width:min(760px,100%);margin:0 auto}
+.back{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2;display:flex;width:fit-content;align-items:center;gap:6px;padding:9px 18px 9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.back svg{width:18px;height:18px}
+.d-in{opacity:0;transform:translateY(18px);transition:opacity .25s,transform .25s;padding-top:18px}
+.detail.open .d-in{opacity:1;transform:none;transition:opacity .5s .35s,transform .6s .35s}
+.d-hero{border-radius:40px;background:var(--tint);text-align:center;padding:clamp(28px,6vw,56px) 24px}
+.d-emoji{display:block;font-size:clamp(4rem,12vw,6.5rem);animation:bob 4.5s ease-in-out infinite}
+.d-hero h2{font-size:clamp(2rem,6vw,3.2rem);margin:.3rem 0 .9rem}
+.d-hero .tags{justify-content:center;margin:0}
+.d-hero .tags em{background:var(--card)}
+.d-lead{font-size:1.25rem;margin:28px 0 4px}
+.d-body h3{font-size:1.4rem;margin:26px 0 4px}
+.d-body p{color:var(--muted)}
+.d-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+
+/* gate + now playing */
+.gate{display:none}
+.js .gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;border:0;background:#141214;color:#fff;font:inherit;font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:500;cursor:pointer;overflow:hidden;transition:opacity .9s ease,visibility .9s}
+.gate img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(38px) brightness(.34) saturate(.85);transition:transform 1.2s ease}
+.gate span{position:relative;animation:breathe 3s ease-in-out infinite}
+.gate.out{opacity:0;visibility:hidden;pointer-events:none}
+.gate.out img{transform:scale(1.08)}
+@keyframes breathe{50%{opacity:.55}}
+.js:not(.entered){overflow:hidden}
+.js:not(.entered) .name span{animation-play-state:paused}
+.np{position:fixed;right:16px;top:50%;translate:0 -50%;z-index:38;display:none;width:44px;height:150px;overflow:hidden;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);transition:width .55s cubic-bezier(.7,0,.2,1),height .55s cubic-bezier(.7,0,.2,1),border-radius .55s}
+@media(min-width:1200px){.np{display:block}}
+.np.open{width:290px;height:190px;border-radius:30px}
+.np-tab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;writing-mode:vertical-rl;background:none;border:0;cursor:pointer;color:var(--ink);font:inherit;font-weight:500;font-size:.85rem;transition:opacity .25s,color .25s}
+.np-tab:hover{color:var(--pink)}
+.np-tab b{color:var(--pink)}
+.np.open .np-tab{opacity:0;pointer-events:none}
+.np-card{position:absolute;top:0;right:0;width:290px;height:190px;padding:18px 18px 14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.np.open .np-card{opacity:1;pointer-events:auto;transition:opacity .35s .25s}
+.np-top{display:flex;gap:12px;align-items:center}
+.np-art{flex:none;width:56px;height:56px;border-radius:18px;background:var(--soft);display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:14px 13px}
+.np-art i{flex:1;height:25%;border-radius:3px;background:var(--pink);animation:eq 1s ease-in-out infinite;animation-play-state:paused}
+.np-art i:nth-child(2){animation-delay:-.3s}.np-art i:nth-child(3){animation-delay:-.6s}.np-art i:nth-child(4){animation-delay:-.15s}
+.np.on .np-art i{animation-play-state:running}
+@keyframes eq{50%{height:90%}}
+.np-meta{flex:1;min-width:0;line-height:1.35}
+.np-meta small{display:block;color:var(--pink);font-size:.78rem}
+.np-meta strong,.np-meta span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-meta span{color:var(--muted);font-size:.9rem}
+.np-x{align-self:flex-start;flex:none;width:26px;height:26px;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:var(--muted);cursor:pointer}
+.np-x svg{width:16px;height:16px}
+.np-bar{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.78rem;color:var(--muted)}
+.np-track{flex:1;height:6px;border-radius:6px;background:var(--soft);overflow:hidden}
+#np-fill{height:100%;width:0;background:var(--pink);border-radius:6px}
+.np-play{display:grid;place-items:center;margin:10px auto 0;width:42px;height:42px;border:0;border-radius:50%;background:var(--pink);color:var(--on-pink);cursor:pointer}
+.np-play svg{width:20px;height:20px}
+.np-ctl{display:flex;align-items:center;gap:10px;margin-top:12px}
+.np-ctl .np-play{margin:0;flex:none}
+.np-tab:focus-visible,.np-x:focus-visible,.np-play:focus-visible,.np-next:focus-visible,.np-mute:focus-visible,#np-vol:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* custom icon + cursor */
+.logo-ic{display:block;flex:none;width:30px;height:30px;object-fit:contain}
+:root{--cur:url("yumido_assets/image_01.png")}
+*{cursor:var(--cur) 16 16,auto}
+a,button,[role="button"],input[type="range"],.card-in.clk{cursor:var(--cur) 16 16,pointer!important}
+</style>
+<style>
+/* Site font. One weight only, declared for 100-900 so the browser never fakes a bold. */
+@font-face{font-family:'Sophiecomic';src:url('yumido_assets/Sophiecomic-Regular.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
+/* External PNG icons: ordinary img elements (not CSS masks) for reliable rendering. */
+.asset-img{display:inline-block;flex:none;width:1em;height:1em;object-fit:contain;filter:none;}
+.asset-img[data-unused]{display:none}
+.soc .asset-img{width:22px;height:22px}
+.np-x .asset-img{width:16px;height:16px}
+#music .asset-img{width:22px;height:22px}
+#np-ic{display:block;width:20px;height:20px;fill:currentColor;overflow:visible}
+#np-ic path,#np-ic rect{fill:currentColor}
+
+/* icon-only music button */
+.spot{width:48px;height:48px;padding:0;gap:0;justify-content:center}
+.spot[aria-pressed="false"] .asset-img{opacity:.5}
+/* youtube-style volume: speaker button + slider that slides out on hover */
+.np-vol{display:flex;align-items:center;margin-left:2px}
+.np-mute{width:36px;height:36px;display:grid;place-items:center;border:0;background:none;border-radius:50%;cursor:pointer;flex:none}
+.np-mute .asset-img{width:22px;height:22px}
+.np-vs{width:0;opacity:0;overflow:hidden;transition:width .2s cubic-bezier(.4,0,.2,1),opacity .2s}
+.np-vol:hover .np-vs,.np-vol:focus-within .np-vs,.np-vs.drag{width:96px;opacity:1}
+@media(hover:none){.np-vs{width:96px;opacity:1}}
+#np-vol{-webkit-appearance:none;appearance:none;display:block;width:96px;height:20px;margin:0 0 0 4px;background:transparent;cursor:pointer;--v:30%}
+#np-vol::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--pink) var(--v),var(--soft) var(--v))}
+#np-vol::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4.5px;border:0;border-radius:50%;background:var(--pink);transition:transform .15s}
+#np-vol:hover::-webkit-slider-thumb,#np-vol:active::-webkit-slider-thumb{transform:scale(1.25)}
+#np-vol::-moz-range-track{height:3px;border-radius:3px;background:var(--soft)}
+#np-vol::-moz-range-progress{height:3px;border-radius:3px;background:var(--pink)}
+#np-vol::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--pink)}
+/* project placeholder images */
+.cover{overflow:hidden}
+.cover img{display:block;width:100%;height:100%;object-fit:cover}
+.d-img{display:block;width:min(100%,460px);aspect-ratio:4/3;object-fit:cover;border-radius:28px;margin:0 auto 18px;box-shadow:var(--sh)}
+/* name lights up on hover: a glow that ripples across the letters */
+.name span{transition:color .35s ease,text-shadow .35s ease}
+.name:hover span{color:#ff8fb3;color:color-mix(in srgb,var(--pink) 55%,#fff);text-shadow:0 0 6px var(--pink),0 0 18px var(--pink),0 0 38px var(--pink);transition-delay:calc(var(--i)*.045s)}
+/* bigger text (the font runs small) + next button */
+html{font-size:105%}
+.np-next{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;background:none;border-radius:50%;cursor:pointer}
+.np-next .asset-img{width:22px;height:22px}
+</style>
+</head>
+<body>
+
+<button class="gate" id="gate" type="button" aria-label="Click to enter the site"><img id="gate-bg" alt=""><span>click to enter...</span></button>
+
+<header class="nav-wrap">
+  <nav class="pill" aria-label="Main">
+    <a class="logo" href="#home"><img class="logo-ic" src="yumido_assets/image_02.png" alt="" width="30" height="30"><span>yumido</span></a>
+    <div class="links">
+      <a class="on" href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#hello">Hello</a>
+    </div>
+    <button class="tbtn" id="theme" aria-label="Switch between light and dark">🌙</button>
+    <div class="prog" id="prog"></div>
+  </nav>
+</header>
+
+<aside class="np" id="np" aria-label="Now playing">
+  <button class="np-tab" id="np-tab" type="button" aria-expanded="false" aria-controls="np-card"><span id="sidetxt">Now Playing</span><b>♥</b></button>
+  <div class="np-card" id="np-card">
+    <div class="np-top">
+      <div class="np-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="np-meta"><small id="np-state">Loading…</small><strong id="np-title">同行于新艾利都</strong><span id="np-artist">Sān-Z</span></div>
+      <button class="np-x" id="np-x" type="button" aria-label="Collapse now playing"><img class="asset-img " src="yumido_assets/svg_01.png" alt="" aria-hidden="true"></button>
+    </div>
+    <div class="np-bar"><span id="np-t">0:00</span><div class="np-track"><div id="np-fill"></div></div><span id="np-d">0:00</span></div>
+    <div class="np-ctl">
+      <button class="np-play" id="np-play" type="button" aria-label="Play or pause the music"><svg id="np-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      <button class="np-next" id="np-next" type="button" aria-label="Next song"><img class="asset-img" src="yumido_assets/next.svg" alt="" aria-hidden="true"></button>
+      <div class="np-vol">
+        <button class="np-mute" id="np-mute" type="button" aria-label="Mute"><img id="np-vi" class="asset-img" src="yumido_assets/vol-high.svg" alt="" aria-hidden="true"></button>
+        <div class="np-vs"><input id="np-vol" type="range" min="0" max="100" step="1" value="30" aria-label="Volume"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<canvas class="sakura" id="sakura" aria-hidden="true"></canvas>
+<button class="spot" id="music" type="button" aria-pressed="false" aria-label="Toggle background music"><img class="asset-img " src="yumido_assets/svg_04.png" alt="" aria-hidden="true"></button>
+
+<main>
+<section class="hero wrap" id="home">
+  <span class="sp" data-speed="-.14" style="left:50%;top:14%"><b>+</b></span>
+  <span class="sp" data-speed=".12" style="left:95%;top:30%"><b style="animation-delay:-1s">+</b></span>
+  <span class="sp" data-speed="-.07" style="left:47%;top:62%"><b style="animation-delay:-2s">+</b></span>
+  <span class="sp" data-speed=".16" style="left:90%;top:76%"><b style="animation-delay:-.5s">+</b></span>
+
+  <div class="hero-grid">
+    <div class="box intro">
+      <p class="hello">Hello, I’m</p>
+      <div class="title"><h1 class="name" id="name" aria-label="yumido">yumido</h1><span class="heart" aria-hidden="true">♥</span></div>
+      <p class="role">number 1 evernight lover</p>
+      <p class="lead">i am a 17 year old student who has worked on several projects! please take a look at them! i love weiya and bunnies by the way~!</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">My projects</a>
+        <a class="btn ghost" href="https://ngl.link/yumido1" target="_blank" rel="noopener noreferrer">Say hello</a>
+      </div>
+    </div>
+
+    <div class="art" data-speed=".07">
+      <img class="portrait" src="yumido_assets/image_03.png" width="420" height="420" alt="Illustrated portrait of a character with lavender hair and red eyes, holding tinted sunglasses">
+    </div>
+  </div>
+
+  <div class="box bar">
+    <a class="soc" href="https://www.youtube.com/@Tf2mRewritten" target="_blank" rel="noopener noreferrer"><span class="ic"><img class="asset-img " src="yumido_assets/svg_05.png" alt="" aria-hidden="true"></span><span><small>YouTube</small>TF2M:Rewritten</span></a>
+    <a class="soc" href="https://www.roblox.com/users/674043026/profile" target="_blank" rel="noopener noreferrer"><span class="ic"><img class="asset-img " src="yumido_assets/svg_06.png" alt="" aria-hidden="true"></span><span><small>Roblox</small>yyumido</span></a>
+    <a class="soc" href="https://www.tiktok.com/@yyumido" target="_blank" rel="noopener noreferrer"><span class="ic"><img class="asset-img " src="yumido_assets/svg_07.png" alt="" aria-hidden="true"></span><span><small>TikTok</small>yyumido</span></a>
+  </div>
+  <a class="cue" href="#projects">scroll for more</a>
+</section>
+
+<section class="proj wrap" id="projects">
+  <div class="head">
+    <h2>Projects I'm involved in</h2>
+    <p>A few projects and skills I currently have! Click on them for more information! </p>
+  </div>
+
+  <div class="stack">
+    <article class="card" style="--i:0;--tint:var(--soft)">
+      <div class="card-in reveal from-l">
+        <div class="cover"><img src="yumido_assets/project_1.png" alt=""></div>
+        <div class="txt">
+          <h3>Team Fortress 2 Rewritten</h3>
+          <p>The definitive way to play Team Fortress 2 on Mobile.</p>
+          <div class="tags"><em>Game</em><em>Development</em><em>Management</em><em>Mobile</em></div>
+          <a class="more" href="https://discord.com/invite/8JJpRBFvsb" target="_blank" rel="noopener noreferrer">View project</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" style="--i:1;--tint:var(--peach)">
+      <div class="card-in reveal from-r">
+        <div class="cover"><img src="yumido_assets/project_2.png" alt=""></div>
+        <div class="txt">
+          <h3>Efficiency in speaking English</h3>
+          <p>I'm able to communicate with the utmost proficiency when it comes to English.</p>
+          <div class="tags"><em>Linguistics</em><em>Communication</em></div>
+          <a class="more" href="#projects">View skill</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" style="--i:2;--tint:var(--mint)">
+      <div class="card-in reveal from-l">
+        <div class="cover"><img src="yumido_assets/project_3.png" alt=""></div>
+        <div class="txt">
+          <h3>Ability to both lead and manage important projects</h3>
+          <p>I am able to take initiative to lead in projects and group work.</p>
+          <div class="tags"><em>Leadership</em><em>Communication</em><em>Management</em></div>
+          <a class="more" href="#projects">View skill</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="end wrap" id="hello">
+  <div class="box end-in reveal from-b">
+    <h2>Thanks for visiting! ♥</h2>
+    <p>More projects are still to come!! However I'll still be working on the current ones for now.</p>
+    <a class="btn primary" href="https://ngl.link/yumido1" target="_blank" rel="noopener noreferrer">Say hi</a>
+  </div>
+</section>
+</main>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+  <div class="d-wrap">
+    <button class="back" id="back" type="button" aria-label="Back to the main page"><img class="asset-img " src="yumido_assets/svg_08.png" alt="" aria-hidden="true">Back</button>
+    <div class="d-in" id="d-in"></div>
+  </div>
+</div>
+
+<footer>yumido 2026</footer>
+
+<script>
+(function(){
+  var cv=document.getElementById('sakura');if(!cv||!cv.getContext)return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,cx=cv.getContext('2d'),W=0,H=0,ps=[],last=0,cols=['#ffc2d1','#ffabc0','#ffd9e3','#ff9db8'];
+  function mk(top){return{x:Math.random()*W,y:top?-20-Math.random()*H*.3:Math.random()*H,s:6+Math.random()*7,v:.5+Math.random()*.9,t:Math.random()*6,tv:.01+Math.random()*.015,r:Math.random()*6,rv:(Math.random()-.5)*.03,f:Math.random()*6,fv:.02+Math.random()*.03,a:.55+Math.random()*.4,c:cols[Math.floor(Math.random()*cols.length)]}}
+  function draw(k){
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<ps.length;i++){
+      var p=ps[i];
+      if(k){p.t+=p.tv*k;p.y+=p.v*k;p.x+=(Math.sin(p.t)*.7+.25)*k;p.r+=p.rv*k;p.f+=p.fv*k;if(p.y>H+20||p.x>W+30)Object.assign(p,mk(true))}
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(.2+.8*Math.abs(Math.cos(p.f)),1);cx.globalAlpha=p.a;cx.fillStyle=p.c;
+      cx.beginPath();cx.moveTo(0,-p.s*.55);cx.bezierCurveTo(-p.s*.9,-p.s*1.1,-p.s,p.s*.4,0,p.s);cx.bezierCurveTo(p.s,p.s*.4,p.s*.9,-p.s*1.1,0,-p.s*.55);cx.fill();cx.restore();
+    }
+  }
+  function size(){
+    var d=Math.min(2,window.devicePixelRatio||1),w=window.innerWidth||document.documentElement.clientWidth,h=window.innerHeight||document.documentElement.clientHeight;
+    if(!w||!h)return;
+    var first=!W;W=w;H=h;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    if(first)for(var i=0,n=Math.max(14,Math.min(34,Math.round(W/45)));i<n;i++)ps.push(mk(false));
+    if(reduce)draw(0);
+  }
+  size();
+  addEventListener('resize',size);
+  if(!reduce)(function loop(now){
+    if(window.innerWidth!==W||window.innerHeight!==H)size();
+    var k=Math.min(2.5,(now-last)/16.7||1);last=now;
+    if(W)draw(k);
+    requestAnimationFrame(loop);
+  })(0);
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function setTheme(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀️':'🌙'}
+  var saved=null;try{saved=localStorage.getItem('yumido-theme')}catch(e){}
+  setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  btn.addEventListener('click',function(){
+    var t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    setTheme(t);try{localStorage.setItem('yumido-theme',t)}catch(e){}
+  });
+
+  var nm=document.getElementById('name');
+  nm.innerHTML=Array.from('yumido').map(function(c,i){return '<span style="--i:'+i+'" aria-hidden="true">'+c+'</span>'}).join('');
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  var links=Array.from(document.querySelectorAll('.links a')), side=document.getElementById('sidetxt');
+  var names={home:'Welcome',projects:'Projects',hello:'Say hello'};
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;var id=e.target.id;
+    links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+    side.textContent=names[id];
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section').forEach(function(s){so.observe(s)});
+
+  var par=Array.from(document.querySelectorAll('[data-speed]')), cards=Array.from(document.querySelectorAll('.card')), prog=document.getElementById('prog'), busy=false;
+  function frame(){
+    busy=false;var y=window.scrollY;
+    if(!reduce){
+      par.forEach(function(el){el.style.translate='0 '+(y*parseFloat(el.dataset.speed))+'px'});
+      cards.forEach(function(c,i){
+        var n=cards[i+1];if(!n)return;
+        var r=c.getBoundingClientRect(), nr=n.getBoundingClientRect();
+        var p=Math.min(1,Math.max(0,1-(nr.top-r.top)/r.height));
+        c.style.transform='scale('+(1-p*.06)+')';c.style.opacity=1-p*.45;
+      });
+    }
+    var h=document.getElementById('home');if(!reduce){var hp=Math.min(1,y/(window.innerHeight*.65));h.style.opacity=1-hp;h.style.transform='translateY('+(-hp*50)+'px)';h.style.visibility=hp>=1?'hidden':'visible'}
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+  }
+  addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(frame)}},{passive:true});
+  addEventListener('resize',frame);
+  var tracks=[
+        {src:'yumido_assets/bgm.mp3',title:'同行于新艾利都',artist:'Sān-Z'},
+        {src:'yumido_assets/blossom_tea.mp3',title:'Blossom Tea',artist:'Azali'},
+        {src:'yumido_assets/lii_yo_best_part.mp3',title:'電影裡的世界',artist:'Lii Yo'},
+        {src:'yumido_assets/if_i_could_ride_a_bike.mp3',title:'If I Could Ride a Bike',artist:'Chevy'}
+      ],bag=[],ti=-1,fails=0,bgm=new Audio(),hov=new Audio('yumido_assets/hover.mp3'),
+      mb=document.getElementById('music'),playing=false,off=false,vol=.3,lastVol=.3,vmuted=false,mul=1,fadeT=0;
+  bgm.preload='auto';hov.preload='auto';
+  function pick(){
+    if(!bag.length){
+      bag=tracks.map(function(_,i){return i});
+      for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=bag[i];bag[i]=bag[j];bag[j]=x}
+      if(bag.length>1&&bag[bag.length-1]===ti)bag.unshift(bag.pop());
+    }
+    return bag.pop();
+  }
+  function setTrack(i){
+    ti=i;bgm.src=tracks[i].src;
+    var t=document.getElementById('np-title'),a=document.getElementById('np-artist');
+    if(t)t.textContent=tracks[i].title;
+    if(a)a.textContent=tracks[i].artist;
+  }
+  function nextTrack(){setTrack(pick());mul=0;apply();var r=bgm.play();fadeTo(1,1500);if(r&&r.catch)r.catch(function(){})}
+  bgm.addEventListener('ended',function(){if(playing)nextTrack()});
+  bgm.addEventListener('playing',function(){fails=0});
+  bgm.addEventListener('error',function(){if(playing&&++fails<4)nextTrack()});
+  setTrack(pick());
+  try{off=localStorage.getItem('yumido-music')==='off';var sv=parseFloat(localStorage.getItem('yumido-vol'));if(sv>=0&&sv<=1)vol=sv}catch(e){}
+  if(vol>0)lastVol=vol;
+  function apply(){bgm.volume=vmuted?0:Math.max(0,Math.min(1,vol*mul))}
+  function fadeTo(m,ms,done){
+    clearInterval(fadeT);
+    var from=mul,t=performance.now();
+    if(!ms){mul=m;apply();if(done)done();return}
+    fadeT=setInterval(function(){var k=Math.min(1,(performance.now()-t)/ms);mul=from+(m-from)*k;apply();if(k>=1){clearInterval(fadeT);if(done)done()}},30);
+  }
+  function paint(){mb.setAttribute('aria-pressed',playing?'true':'false');mb.setAttribute('aria-label',playing?'Pause music':'Play music')}
+  paint();
+  function startBg(){
+    var r=bgm.play();
+    playing=true;paint();
+    if(!bgm.currentTime){mul=0;apply()}
+    fadeTo(1,bgm.currentTime>1?400:2000);
+    if(r&&r.catch)r.catch(function(){playing=false;paint()});
+  }
+  function stopBg(){playing=false;paint();fadeTo(0,400,function(){if(!playing)bgm.pause()})}
+  function wake(){if(!off&&!playing)startBg()}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)bgm.pause();else if(playing){var r=bgm.play();if(r&&r.catch)r.catch(function(){})}});
+  mb.addEventListener('click',function(){
+    if(playing){off=true;stopBg()}else{off=false;startBg()}
+    try{localStorage.setItem('yumido-music',off?'off':'on')}catch(e){}
+  });
+  function tick(){if(!entered)return;var a=hov.cloneNode();a.volume=.6;var r=a.play();if(r&&r.catch)r.catch(function(){})}
+  document.querySelectorAll('.btn,.soc,.tbtn,.links a,.more,.spot').forEach(function(el){el.addEventListener('pointerenter',tick)});
+
+  var det=document.getElementById('detail'),din=document.getElementById('d-in'),cur=null,pushed=false,fromClick=false,shut=0,ids=['tf2r','teacup','garden'];
+  var P={
+    tf2r:{img:"yumido_assets/project_1.png",t:"Team Fortress 2 Mobile Rewritten",tint:"soft",tags:["Game","Development","Management"],
+      lead:"The definitive way to play Team Fortress 2 on mobile.",
+      s:[["About the project","Team Fortress 2 Mobile Rewritten is a passion project created by me in 2023. Ever since then, we have been constantly porting the game over to 	  mobile with my partner Bart!"],
+         ["Development","I mostly make the decisions when it comes to the game. Developing wise I have to give more credit to Bart."],
+         ["Management","I am the lead manager for everything server related. I run the discord server and the youtube channel, as well as communicate with the members for 	  feedback."],
+         ["Join in","For more information, please join the discord!"]],
+      href:"https://discord.com/invite/8JJpRBFvsb",cta:"Join the Discord"},
+    teacup:{img:"yumido_assets/project_2.png",t:"Efficiency in speaking English",tint:"peach",tags:["Linguistics","Communication"],
+      lead:"I'm able to communicate with the utmost proficiency when it comes to English.",
+      s:[["My level","I'm currently graded at around C1-C2 level and I am able to demonstrate such proficiency in all aspects of it. Whether it be writing, speaking, comprehension or listening - I can do it all."],
+         ["My qualifications","I have participated in multiple English related competitions, ranging from debate to public speaking and confidently achieving notable places in the rankings. I have also tutored several of my peers in several aspects of English."],
+         ["What does this mean for you?","You will be able to gain someone with impressive communication skills, which will translate to more connections being formed with people of potential."]]},
+    garden:{img:"yumido_assets/project_3.png",t:"Ability to both lead and manage important projects",tint:"mint",tags:["Leadership","Communication","Management"],
+      lead:"I am able to take initiative to lead in projects and group work.",
+      s:[["What I can do","I am able to lead a group of individuals to perform certain tasks as required, as well as going beyond the required standard."],
+         ["What you will gain","A leader who is able to listen and communicate effectively to team members to solve problems, leading to increased productivity."],
+         ["What I've lead","Team Fortress 2 Rewritten, multiple english projects that require the utmost teamwork."]]}
+  };
+  function fill(id){
+    var p=P[id];
+    din.innerHTML='<div class="d-hero" style="--tint:var(--'+p.tint+')"><img class="d-img" src="'+p.img+'" alt=""><h2 id="d-title">'+p.t+'</h2><div class="tags">'+p.tags.map(function(t){return '<em>'+t+'</em>'}).join('')+'</div></div><p class="d-lead">'+p.lead+'</p><div class="d-body">'+p.s.map(function(x){return '<h3>'+x[0]+'</h3><p>'+x[1]+'</p>'}).join('')+'</div><div class="d-act">'+(p.href?'<a class="btn primary" href="'+p.href+'" target="_blank" rel="noopener noreferrer">'+p.cta+'</a>':'')+'<button class="btn ghost" type="button" data-close>Back to projects</button></div>';
+  }
+  function setInert(v){document.querySelector('main').inert=v;document.querySelector('.nav-wrap').inert=v}
+  function rect(){
+    var r=cur&&cur.card?cur.card.querySelector('.card-in').getBoundingClientRect():null;
+    if(!r)return 'inset(50% 50% 50% 50% round 40px)';
+    var W=document.documentElement.clientWidth,H=document.documentElement.clientHeight;
+    return 'inset('+Math.max(0,r.top)+'px '+Math.max(0,W-r.right)+'px '+Math.max(0,H-r.bottom)+'px '+Math.max(0,r.left)+'px round 40px)';
+  }
+  var FULL='inset(0px 0px 0px 0px round 0px)';
+  function show(id,instant){
+    if(!P[id])return;
+    clearTimeout(shut);
+    cur={id:id,card:document.querySelector('.card[data-project="'+id+'"]')};
+    fill(id);det.hidden=false;det.scrollTop=0;setInert(true);
+    det.style.transition='none';
+    det.style.clipPath=(instant||reduce)?FULL:rect();
+    void det.offsetWidth;
+    det.style.transition='';
+    det.classList.add('open');
+    det.style.clipPath=FULL;
+    document.getElementById('back').focus({preventScroll:true});
+  }
+  function hide(){
+    if(!det.classList.contains('open'))return;
+    var c=cur,r=reduce?FULL:rect();
+    cur=null;det.classList.remove('open');det.style.clipPath=r;setInert(false);
+    shut=setTimeout(function(){det.hidden=true;det.style.clipPath=''},reduce?0:720);
+    var b=c&&c.card&&c.card.querySelector('.det');if(b)b.focus({preventScroll:true});
+  }
+  function route(){var id=location.hash.slice(1);if(P[id]){show(id,!fromClick);fromClick=false}else{pushed=false;hide()}}
+  function go(id){fromClick=true;pushed=true;location.hash=id}
+  function back(){if(pushed)history.back();else location.hash='projects'}
+  addEventListener('hashchange',route);
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&det.classList.contains('open'))back()});
+  det.addEventListener('click',function(e){if(e.target.closest('.back,[data-close]'))back()});
+  det.addEventListener('pointerover',function(e){var t=e.target.closest('.btn,.back');if(t&&!t.contains(e.relatedTarget))tick()});
+  document.querySelectorAll('.card').forEach(function(c,i){
+    c.dataset.project=ids[i];
+    var more=c.querySelector('.more'),row=document.createElement('div'),b=document.createElement('button'),ci=c.querySelector('.card-in');
+    row.className='row';more.parentNode.insertBefore(row,more);row.appendChild(more);
+    b.type='button';b.className='det';b.textContent='Read details';row.appendChild(b);
+    b.addEventListener('pointerenter',tick);
+    b.addEventListener('click',function(e){e.stopPropagation();go(ids[i])});
+    ci.classList.add('clk');
+    ci.addEventListener('click',function(e){if(!e.target.closest('a,button'))go(ids[i])});
+  });
+  route();
+  var np=document.getElementById('np'),npTab=document.getElementById('np-tab'),npState=document.getElementById('np-state'),npFill=document.getElementById('np-fill'),npT=document.getElementById('np-t'),npD=document.getElementById('np-d'),npIc=document.getElementById('np-ic'),npPlay=document.getElementById('np-play'),npX=document.getElementById('np-x'),npTimer=0;
+  function fmt(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2)}
+  function npUpdate(){
+    var d=isFinite(bgm.duration)?bgm.duration:0,t=bgm.currentTime||0;
+    np.classList.toggle('on',playing);
+    npState.textContent=playing?'Now playing':(d?'Paused':'Loading…');
+    npFill.style.width=(d?Math.min(100,t/d*100):0)+'%';
+    npT.textContent=fmt(t);npD.textContent=fmt(d);
+    npIc.innerHTML=playing?'<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>':'<path d="M8 5.5v13l11-6.5z"/>';
+  }
+  function npOpen(v){
+    np.classList.toggle('open',v);npTab.setAttribute('aria-expanded',v?'true':'false');
+    clearInterval(npTimer);
+    if(v){npUpdate();npTimer=setInterval(npUpdate,250);npPlay.focus({preventScroll:true})}
+  }
+  npTab.addEventListener('click',function(){npOpen(true)});
+  npX.addEventListener('click',function(){npOpen(false);npTab.focus({preventScroll:true})});
+  npPlay.addEventListener('click',function(){mb.click();setTimeout(npUpdate,60)});
+  var npNext=document.getElementById('np-next');
+  npNext.addEventListener('click',function(){off=false;try{localStorage.setItem('yumido-music','on')}catch(e){}playing=true;paint();nextTrack();setTimeout(npUpdate,60)});
+  document.addEventListener('click',function(e){if(np.classList.contains('open')&&!np.contains(e.target)&&!e.target.closest('#music'))npOpen(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&np.classList.contains('open')){npOpen(false);npTab.focus({preventScroll:true})}});
+  var npVol=document.getElementById('np-vol'),npMute=document.getElementById('np-mute'),npVi=document.getElementById('np-vi'),npVs=npVol.parentNode;
+  function paintVol(){
+    var lv=vmuted?0:vol;
+    npVol.value=Math.round(lv*100);npVol.style.setProperty('--v',npVol.value+'%');
+    npVi.src='yumido_assets/'+(lv===0?'vol-muted':lv<.5?'vol-low':'vol-high')+'.svg';
+    npMute.setAttribute('aria-label',lv===0?'Unmute':'Mute');
+  }
+  function saveVol(){try{localStorage.setItem('yumido-vol',String(vol))}catch(e){}}
+  npVol.addEventListener('input',function(){vol=npVol.value/100;vmuted=false;if(vol>0)lastVol=vol;apply();paintVol();saveVol()});
+  npVol.addEventListener('pointerdown',function(){npVs.classList.add('drag')});
+  addEventListener('pointerup',function(){npVs.classList.remove('drag')});
+  npMute.addEventListener('click',function(){
+    if(vmuted||vol===0){vmuted=false;if(vol===0)vol=lastVol||.3}else{lastVol=vol;vmuted=true}
+    apply();paintVol();saveVol();
+  });
+  paintVol();
+  [npTab,npPlay,npNext,npX,npMute].forEach(function(el){el.addEventListener('pointerenter',tick)});
+
+  var gate=document.getElementById('gate'),entered=false;
+  document.getElementById('gate-bg').src=document.querySelector('.portrait').src;
+  function lock(v){document.querySelector('main').inert=v;document.querySelector('.nav-wrap').inert=v;np.inert=v;mb.inert=v}
+  lock(true);gate.focus({preventScroll:true});
+  function enter(){
+    if(entered)return;entered=true;wake();
+    document.documentElement.classList.add('entered');
+    gate.classList.add('out');
+    np.inert=false;mb.inert=false;
+    if(!det.classList.contains('open')){document.querySelector('main').inert=false;document.querySelector('.nav-wrap').inert=false}
+    else document.getElementById('back').focus({preventScroll:true});
+    setTimeout(function(){gate.remove()},1000);
+  }
+  gate.addEventListener('click',enter);
+  frame();
+})();
+</script>
+</body>
+</html>
